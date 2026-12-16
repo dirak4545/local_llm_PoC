@@ -1,0 +1,7 @@
+﻿case_id,category,role,expected_outcome,gold_section_ids,dense_rank,hybrid_rank,hybrid+rerank_rank,dense_recall,hybrid_recall,hybrid+rerank_recall,dense_top_score,hybrid_top_score,hybrid+rerank_top_score,hybrid+rerank_vs_dense
+Q-002,general,guest,answered,MPIR-7.1-01-03:v2:4.1,1,1,1,1.00,1.00,1.00,0.726,1.000,0.998,같음
+Q-003,threshold,guest,answered,MPIR-7.1-01-03:v2:4.2,1,1,1,1.00,1.00,1.00,0.711,1.000,0.872,같음
+Q-004,table,guest,answered,MPIR-7.1-01-03:v2:5.1,1,1,1,1.00,1.00,1.00,0.716,1.000,0.915,같음
+Q-005,no_evidence,tester,no_evidence,,-,-,-,-,-,-,0.608,1.000,0.014,-
+Q-008,permission,tester,answered,MP-6.4-01:v1:4.2,1,1,1,1.00,1.00,1.00,0.645,1.000,0.903,같음
+Q-009,permission,guest,no_evidence,,-,-,-,-,-,-,0.474,0.750,0.001,-

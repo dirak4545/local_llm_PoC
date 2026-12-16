@@ -6,4 +6,9 @@
 """
 from fastapi import APIRouter
 
+from app.chat.routers.ask import router as ask_router
+from app.chat.routers.compare import router as compare_router
+
 router = APIRouter(prefix="/chat", tags=["chat"])
+router.include_router(ask_router)
+router.include_router(compare_router)

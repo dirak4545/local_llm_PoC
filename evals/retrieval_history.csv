@@ -1,0 +1,4 @@
+﻿시각,label,문항수,설정,hit,mrr,recall,평균초,p95초,답변최저점수,무근거최고점수,권한유출
+2026-12-16 19:45,dense,4,k=5 search=dense rerank=false rewrite=none,1.000,1.000,1.000,0.431,0.522,0.645,0.608,0
+2026-12-16 19:45,hybrid,4,k=5 search=hybrid rerank=false rewrite=none,1.000,1.000,1.000,0.372,0.395,1.000,1.000,0
+2026-12-16 19:45,hybrid+rerank,4,k=5 search=hybrid rerank=true rewrite=none,1.000,1.000,1.000,2.093,2.397,0.872,0.014,0

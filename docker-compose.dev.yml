@@ -1,0 +1,31 @@
+# macOS 개발용 PostgreSQL 17 + Qdrant 컨테이너 구성 (시스템 설계 1.1절·2절)
+# 모든 포트는 127.0.0.1 로컬 루프백에만 바인딩한다.
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: kolas-postgres-dev
+    environment:
+      POSTGRES_USER: kolas
+      POSTGRES_PASSWORD: kolas
+      POSTGRES_DB: kolas
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - kolas_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kolas -d kolas"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: kolas-qdrant-dev
+    ports:
+      - "127.0.0.1:6333:6333"
+    volumes:
+      - kolas_qdrant_data:/qdrant/storage
+
+volumes:
+  kolas_postgres_data:
+  kolas_qdrant_data:

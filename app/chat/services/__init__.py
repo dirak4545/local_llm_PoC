@@ -2,3 +2,6 @@
 
 DB가 필요하면 직접 쿼리하지 말고 repositories의 함수를 부른다.
 """
+from app.chat.services.query_router import execute_direct_lookup, route_question
+
+__all__ = ["execute_direct_lookup", "route_question"]

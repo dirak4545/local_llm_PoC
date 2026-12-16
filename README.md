@@ -2,6 +2,7 @@
 
 KOLAS 규정 문서를 근거로 답하는 RAG 시스템의 FastAPI 서버입니다.
 기획 내용은 [docs/KOLAS_RAG_기획.md](docs/KOLAS_RAG_기획.md), 구현 구상은 [docs/RAG_구현_구상.md](docs/RAG_구현_구상.md), 상세 아키텍처와 Mac 개발·Windows 배포 설계는 [docs/시스템_설계.md](docs/시스템_설계.md)를 보세요.
+질문·답변 구조화, LangChain, 하이브리드 검색과 평가의 적용 기준은 [ai_agent 구현 참고](docs/ai_agent_구현_참고.md)에 정리했습니다.
 
 > [!IMPORTANT]
 > **이 저장소(`local_llm_PoC`)의 1차 목표는 최종 상용 서비스 완성이 아니라, 로컬 LLM(Ollama)의 실제 성능·한계를 체감하고 OpenAI API와 품질·내구도를 비교해 프로젝트의 어떤 기능까지 로컬 LLM으로 처리할지 결정하는 것입니다.**
