@@ -1,0 +1,25 @@
+# Windows 운영 / Cloudflare Quick Tunnel 배포용 Caddy 설정 (docs/시스템_설계.md 2.1절·9.2절)
+# 실행 위치: 저장소 루트에서 `caddy run --config deploy/Caddyfile`
+#
+# - bind 127.0.0.1: 루프백에만 바인딩해 외부 직접 접근을 차단하면서도
+#   Cloudflare Quick Tunnel의 임의 Host 헤더(*.trycloudflare.com)를 수용한다.
+# - /metrics, /docs, /redoc, /openapi.json 및 /api/* 우회 경로를 1차 403 차단한다.
+# - FastAPI는 ENV=prod로 실행해 2차 차단을 병행한다.
+:8080 {
+	bind 127.0.0.1
+
+	@blocked path /metrics* /docs* /redoc* /openapi.json /api/metrics* /api/docs* /api/redoc* /api/openapi.json
+	handle @blocked {
+		respond 403
+	}
+
+	handle_path /api/* {
+		reverse_proxy 127.0.0.1:8000
+	}
+
+	handle {
+		root * ./frontend
+		try_files {path} /index.html
+		file_server
+	}
+}

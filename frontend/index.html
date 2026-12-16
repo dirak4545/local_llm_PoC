@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <title>KOLAS RAG 모델 비교</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>KOLAS RAG 모델 비교</h1>
+    <p class="hint">한 번 검색한 후보를 같은 순서로 로컬 모델과 OpenAI 모델에 전달합니다.</p>
+
+    <form id="ask">
+      <label for="role">직위</label>
+      <select id="role">
+        <option value="guest">외부 체험 (guest)</option>
+        <option value="tester" selected>시험원</option>
+        <option value="tech_manager_sub">기술책임자(부)</option>
+        <option value="tech_manager_main">기술책임자(정)</option>
+        <option value="quality_manager_sub">품질책임자(부)</option>
+        <option value="quality_manager_main">품질책임자(정)</option>
+        <option value="admin">관리자</option>
+      </select>
+
+      <label for="question">질문</label>
+      <textarea id="question" rows="3" maxlength="500" required></textarea>
+
+      <div class="samples" id="samples">
+        <span>예시(가상 문서):</span>
+        <button type="button">코팅 두께가 15 μm인 모의 코팅편은 지금 접수 범위에 들어가나요?</button>
+        <button type="button">의뢰서에 코팅편의 표면 무늬를 쓰지 않았으면 접수 담당자는 어떻게 하나요?</button>
+        <button type="button">MP-6.4-01 4.2절 원문을 보여줘.</button>
+      </div>
+
+      <button type="submit" id="submit">비교하기</button>
+    </form>
+
+    <p id="status" role="status"></p>
+    <section id="models" class="grid" aria-label="모델별 답변"></section>
+    <section id="sections" aria-label="직접 조회 원문"></section>
+    <section id="candidates" aria-label="검색 후보"></section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

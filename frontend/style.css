@@ -1,0 +1,73 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f6f7f9, #15171b);
+  --card: light-dark(#ffffff, #1e2127);
+  --line: light-dark(#d9dde3, #343a44);
+  --muted: light-dark(#5d6673, #9aa4b2);
+  --ok: light-dark(#17703a, #6fd193);
+  --warn: light-dark(#8a5a00, #e8b75a);
+  --bad: light-dark(#a52828, #ff8f8f);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  font: 15px/1.55 system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+main { max-width: 1120px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { margin: 0; font-size: 1.5rem; }
+h2 { font-size: 1.1rem; margin: 24px 0 8px; }
+h3 { font-size: 1rem; margin: 0; overflow-wrap: anywhere; }
+.hint, .meta { color: var(--muted); font-size: 0.85rem; }
+
+form { display: grid; gap: 8px; margin-top: 16px; }
+label { font-weight: 600; }
+select, textarea, button { font: inherit; }
+select, textarea {
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+}
+select { justify-self: start; }
+button {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  cursor: pointer;
+}
+button:disabled { opacity: 0.5; cursor: wait; }
+#submit { justify-self: start; font-weight: 600; }
+.samples { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.85rem; }
+#status { min-height: 1.5em; font-weight: 600; }
+#status.failed { color: var(--bad); }
+
+.grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 8px;
+  min-width: 0;
+}
+.badge { font-weight: 700; }
+.badge.answered { color: var(--ok); }
+.badge.no_evidence, .badge.extractive_fallback, .badge.blocked { color: var(--warn); }
+.badge.quote_mismatch, .badge.error { color: var(--bad); }
+.answer { white-space: pre-wrap; overflow-wrap: anywhere; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 8px 0; }
+dt { color: var(--muted); }
+dd { margin: 0; }
+blockquote {
+  margin: 6px 0;
+  padding: 4px 10px;
+  border-left: 3px solid var(--line);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
+summary { cursor: pointer; }
+.excluded { opacity: 0.6; }
