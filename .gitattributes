@@ -1,0 +1,7 @@
+# Mac(LF)과 Windows(CRLF) 간 줄바꿈 차이를 방지한다.
+# 특히 Markdown 청킹 및 원문 인용 대조의 일관성을 위해 텍스트 파일은 LF로 통일한다.
+* text=auto eol=lf
+
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf

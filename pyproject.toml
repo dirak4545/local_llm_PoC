@@ -1,0 +1,15 @@
+[project]
+name = "kolas-rag"
+version = "0.1.0"
+description = "KOLAS 문서 근거 기반 RAG 시스템 (FastAPI)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.168.1",
+    "prometheus-fastapi-instrumentator>=8.1.1",
+    "psycopg[binary]>=3.3.10",
+    "pydantic-settings>=2.16.4",
+    "qdrant-client>=1.20.1",
+    "sqlalchemy>=2.1.10",
+    "uvicorn[standard]>=0.57.0",
+]
